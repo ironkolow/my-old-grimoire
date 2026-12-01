@@ -1,5 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const userRoutes = require('./routes/user');
 
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('Connexion à MongoDB réussie !'))
@@ -19,5 +20,7 @@ app.use((req, res, next) => {
 app.get('/api/test', (req, res) => {
   res.status(200).json({ message: 'Le serveur fonctionne !' });
 });
+
+app.use('/api/auth', userRoutes);
 
 module.exports = app;
