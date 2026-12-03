@@ -27,4 +27,13 @@ app.use('/api/auth', userRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/images', express.static(path.join(__dirname, 'images')));
 
+// Erreurs non gérées : réponse JSON sans détails internes
+app.use((error, req, res, next) => {
+  const status = error.status || 500;
+  if (status >= 500) {
+    console.error(error);
+  }
+  res.status(status).json({ message: status < 500 ? 'Invalid request' : 'Server error' });
+});
+
 module.exports = app;
